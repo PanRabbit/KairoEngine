@@ -1,4 +1,4 @@
-#version 330 core
+#version 430 core
 in vec3 FragPosGS;
 uniform vec3 lightPos;
 uniform float farPlane;

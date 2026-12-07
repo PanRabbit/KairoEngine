@@ -1,4 +1,4 @@
-#version 330 core
+#version 430 core
 out vec4 FragColor;
 
 uniform int objectID; // Pass integer ID (1, 2, 3...)

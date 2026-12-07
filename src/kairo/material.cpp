@@ -6,6 +6,7 @@
 
 
 // MOSTLY VIBE CODED MATERIAL LOADER, NEED TO KEEP AN EYE ON IT
+// yep came back to bite my arse, textture units overlapped with the skybox
 
 // Constructor
 Material::Material(Shader* materialDefinition) 
@@ -16,7 +17,8 @@ Material::Material(Shader* materialDefinition)
 // read json and store variables in ram
 void Material::loadFromJson(const std::string& path) 
 {
-    if (path != "reload") { // if the path is "reload", instead of loading from a file, just reload the shader from the save path
+    if (path != "reload") { // if the path is "reload", instead of loading from a file, just reload the shader from the save path 
+    // (hack to reload a shader at runtime)
         definitionPath = path;
     }
     

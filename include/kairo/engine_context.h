@@ -20,11 +20,11 @@
 #include "kairo/texture.h"
 
 struct EngineContext {
-    static constexpr int MAX_POINT_LIGHTS = 32;
-    static constexpr int MAX_SPOT_LIGHTS = 32;
-    static constexpr int POINT_SHADOW_TEXTURE_UNIT = 16;
-    static constexpr int SPOT_SHADOW_TEXTURE_UNIT = 48;
-    static constexpr int SUN_SHADOW_TEXTURE_UNIT = 99;
+    static constexpr int MAX_POINT_LIGHTS = 8;
+    static constexpr int MAX_SPOT_LIGHTS = 4;
+    static constexpr int POINT_SHADOW_TEXTURE_UNIT = 10;
+    static constexpr int SPOT_SHADOW_TEXTURE_UNIT = 18;
+    static constexpr int SUN_SHADOW_TEXTURE_UNIT = 9;
 
     static constexpr float FLASHLIGHT_INTENSITY = 32.0f;
     static constexpr float FLASHLIGHT_RADIUS = 64.0f;

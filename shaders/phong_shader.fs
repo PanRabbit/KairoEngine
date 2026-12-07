@@ -1,4 +1,4 @@
-#version 330 core
+#version 430 core
 
 // materials definition
 struct Material {
@@ -32,11 +32,11 @@ struct Material {
     vec2 coordScale;
 };
 uniform Material material;
-vec3 diffuseTex;
-vec3 specColor;
+vec3 diffuseTex = vec3(0.0,0.0,0.0);
+vec3 specColor = vec3(0.0,0.0,0.0);
 float alphaTex;
 float roughnessTex, metallicTex, aoTex;
-float shininess;
+float shininess = 0.0;
 
 
 //lighting defs
@@ -61,7 +61,7 @@ struct PointLight {
     vec3 diffuse;
     vec3 specular;
 };
-#define MAX_POINT_LIGHTS 32
+#define MAX_POINT_LIGHTS 8
 uniform int numPointLights;
 uniform PointLight pointLights[MAX_POINT_LIGHTS];
 uniform samplerCube pointShadowMaps[MAX_POINT_LIGHTS];
@@ -80,7 +80,7 @@ struct SpotLight {
     vec3 diffuse;
     vec3 specular;
 };
-#define MAX_SPOT_LIGHTS 32
+#define MAX_SPOT_LIGHTS 4
 uniform int numSpotLights;
 uniform SpotLight spotLights[MAX_SPOT_LIGHTS];
 uniform sampler2D spotShadowMaps[MAX_SPOT_LIGHTS];
@@ -357,7 +357,7 @@ void main()
 
     // Point lights (numPointLights is set from the level; cap is MAX_POINT_LIGHTS)
     int pointCount = min(numPointLights, MAX_POINT_LIGHTS);
-    for (int i = 0; i < pointCount; ++i)
+    for (int i = 0; i < numPointLights; ++i)
     {
         CalcPointLight(pointLights[i], pointShadowMaps[i], norm, FragPos, viewDir, d, s, a);
 

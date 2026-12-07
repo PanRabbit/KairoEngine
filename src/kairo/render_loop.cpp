@@ -44,9 +44,9 @@ void RenderLoop(GLFWwindow* window, EngineContext& engineContext) {
             phongShader.setVec3("dirLight.specular", sunColor * 1.0f);
 
             // Skybox
-            glActiveTexture(GL_TEXTURE0);
+            glActiveTexture(GL_TEXTURE8);
             glBindTexture(GL_TEXTURE_CUBE_MAP, engineContext.skyboxTexture->ID);
-            phongShader.setInt("skybox", 0);
+            phongShader.setInt("skybox", 8);
        
     
             // Point lights
@@ -70,7 +70,13 @@ void RenderLoop(GLFWwindow* window, EngineContext& engineContext) {
                 glBindTexture(GL_TEXTURE_CUBE_MAP, engineContext.pointLightShadowCubemaps[i]);
             }
 
-            // Slot 0 is always the flashlight; intensity 0 when off so world spots keep their indices.
+            // assign units to unused light slots to prevent unit 0 being overwritten
+            for (int i = pointLightCount; i < EngineContext::MAX_POINT_LIGHTS; ++i)
+            {
+                phongShader.setInt("pointShadowMaps[" + std::to_string(i) + "]", EngineContext::POINT_SHADOW_TEXTURE_UNIT + i);
+            }
+
+            // Slot 0 is always the flashlight; intensity 0 when off, rather than deletion, so world spots keep their indices.
             int spotLightCount = static_cast<int>(engineContext.spotLightPositions.size());
             if (spotLightCount > EngineContext::MAX_SPOT_LIGHTS) spotLightCount = EngineContext::MAX_SPOT_LIGHTS;
             if (spotLightCount > 0) {
@@ -102,6 +108,13 @@ void RenderLoop(GLFWwindow* window, EngineContext& engineContext) {
                 phongShader.setInt("spotShadowMaps[" + std::to_string(i) + "]", shadowMapUnit);
                 glActiveTexture(GL_TEXTURE0 + shadowMapUnit);
                 glBindTexture(GL_TEXTURE_2D, engineContext.spotLightShadowMaps[i]);
+            }
+
+            // assign units to unused spotlight slots to prevent unit 0 being overwritten
+            for (int i = spotLightCount; i < EngineContext::MAX_SPOT_LIGHTS; ++i)
+            {
+                phongShader.setInt("spotShadowMaps[" + std::to_string(i) + "]",
+                                EngineContext::SPOT_SHADOW_TEXTURE_UNIT + i);
             }
     
             // update camera matrices
